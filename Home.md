@@ -10,6 +10,14 @@ java -jar apiharvester.jar directory="/home/ctuohy/Downloads/oceania-maps" retri
 ## Library of Congress OAI-PMH provider
 
 To harvest "Sheet Music" set in oai_dc format:
-java -jar dist/apiharvester.jar directory=/tmp/oai-pmh retries=0 xmlns:oai="http://www.openarchives.org/OAI/2.0/" url="https://memory.loc.gov/cgi-bin/oai2_0?verb=ListRecords&metadataPrefix=oai_dc&set=musdibib" records-xpath="/oai:OAI-PMH/oai:ListRecords/oai:record/oai:metadata/*" id-xpath="../../oai:record/oai:header/oai:identifier" resumption-xpath="concat(substring('oai2_0?verb=ListRecords&resumptionToken=', 1, string-length('oai2_0?verb=ListRecords&resumptionToken=') * count(/oai:OAI-PMH/oai:ListRecords/oai:resumptionToken/text())), /oai:OAI-PMH/oai:ListRecords/oai:resumptionToken)" indent=yes
+java -jar dist/apiharvester.jar directory=/tmp/oai-pmh retries=0 xmlns:oai="http://www.openarchives.org/OAI/2.0/" url="https://memory.loc.gov/cgi-bin/oai2_0?verb=ListRecords&metadataPrefix=oai_dc&set=musdibib" records-xpath="/oai:OAI-PMH/oai:ListRecords/oai:record/oai:metadata/*" id-xpath="../../oai:record/oai:header
+
+/oai:identifier" resumption-xpath="concat(substring('oai2_0?verb=ListRecords&resumptionToken=', 1, string-length('oai2_0?verb=ListRecords&resumptionToken=') * count(/oai:OAI-PMH/oai:ListRecords/oai:resumptionToken/text())), /oai:OAI-PMH/oai:ListRecords/oai:resumptionToken)" indent=yes
 
 NB the `resumption-xpath` parameter returns a zero-length string in the event that the `oai:resumptionToken` element is empty; this terminates the harvest.
+
+## XMLFiles.com example
+
+Harvest 26 records from the single file http://www.xmlfiles.com/examples/cd_catalog.xml
+
+java -jar dist/apiharvester.jar directory="cd" url="http://www.xmlfiles.com/examples/cd_catalog.xml" records-xpath="/CATALOG/CD" id-xpath="concat(TITLE, '_', ARTIST)"
