@@ -13,6 +13,8 @@ To harvest individual `url` records from an XML Sitemap.
 
 java -jar dist/apiharvester.jar directory="/tmp/apo" url="http://apo.org.au/sitemap.xml" records-xpath="/s:urlset/s:url" id-xpath="s:loc" resumption-xpath="/s:sitemapindex/s:sitemap/s:loc/text()" xmlns:s="http://www.sitemaps.org/schemas/sitemap/0.9" retries=0
 
+NB the original URL http://apo.org.au/sitemap.xml does not contain any elements matching the `records-xpath` expression (`/s:urlset/s:url`) so no records are harvested from it. However, it does contain 2 nodes matching the `resumption-xpath` expression (`/s:sitemapindex/s:sitemap/s:loc/text()`) so it causes two more URLs to be harvested, from which 24k records are found to match the `records-xpath` expression, and are therefore saved into separate XML files.
+
 ## Library of Congress OAI-PMH provider
 
 To harvest "Sheet Music" set in oai_dc format:
