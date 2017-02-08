@@ -1,5 +1,19 @@
 # Example usage of APIHarvester
 
+## DigitalNZ API
+
+(NB the DigitalNZ API requires the use of a developer API key, here shown as `XXXXXXX`)
+
+To harvest metadata containing the text `library`, from the DigitalNZ content partner `Kete Christchurch`:
+
+java -jar dist/apiharvester.jar directory=library retries=0 url="http://api.digitalnz.org/v3/records.xml?text=library&per_page=100&and[content_partner][]=Kete+Christchurch&api_key=XXXXXXX&page=1" records-xpath="/search/results/result" id-xpath="id" resume-when-xpath="number(/search/result-count) > number(/search/page) * number(/search/per-page)" discard-xpath="*[not(normalize-space())] | text()[not(normalize-space())]" resumption-xpath="concat(substring-before(/search/request-url, '&page='), '&page=', 1 + number(/search/page))" indent=yes delay=0
+
+### Notes
+
+In this example `resume-when-xpath` is used to calculate whether we've harvested enough pages to include all the records. If the number of search results is greater than the number of pages we've harvested, multiplied by the number of results per page, then we need to resume, otherwise we are finished. 
+
+If the harvest does need to resume, then the URL to use is produced by taking the current request URL, stripping off the `page` parameter, and adding a new one whose value is equal to the number of the current page + 1.
+
 ## Trove API
 (NB the Trove API requires the use of a developer API key, here shown as `XXXXXXX`)
 
@@ -19,9 +33,9 @@ NB the original URL http://apo.org.au/sitemap.xml does not contain any elements 
 
 To harvest the "Sheet Music" set from the Library of Congress, in oai_dc format:
 
-java -jar apiharvester.jar directory=/tmp/oai-pmh xmlns:oai="http://www.openarchives.org/OAI/2.0/" url="https://memory.loc.gov/cgi-bin/oai2_0?verb=ListRecords&metadataPrefix=oai_dc&set=musdibib" records-xpath="/oai:OAI-PMH/oai:ListRecords/oai:record/oai:metadata/*" id-xpath="../../oai:record/oai:header/oai:identifier" resumption-xpath="concat(substring('oai2_0?verb=ListRecords&resumptionToken=', 1, string-length('oai2_0?verb=ListRecords&resumptionToken=') * count(/oai:OAI-PMH/oai:ListRecords/oai:resumptionToken/text())), /oai:OAI-PMH/oai:ListRecords/oai:resumptionToken)" indent=yes
+java -jar apiharvester.jar directory=tmp/oai-pmh xmlns:oai="http://www.openarchives.org/OAI/2.0/" url="https://memory.loc.gov/cgi-bin/oai2_0?verb=ListRecords&metadataPrefix=oai_dc&set=musdibib" records-xpath="/oai:OAI-PMH/oai:ListRecords/oai:record/oai:metadata/*" id-xpath="../../oai:record/oai:header/oai:identifier" resume-when-xpath="/oai:OAI-PMH/oai:ListRecords/oai:resumptionToken/text()" resumption-xpath="concat('oai2_0?verb=ListRecords&resumptionToken=', /oai:OAI-PMH/oai:ListRecords/oai:resumptionToken)" indent=yes
 
-NB the `resumption-xpath` parameter returns a zero-length string in the event that the `oai:resumptionToken` element is empty; this terminates the harvest.
+### Note the use of `resume-when-xpath` to determine whether the harvest needs to be resumed. If the `oai:resumptionToken` is empty then the harvest will stop. If the token is not empty, then the `resumption-xpath` expression will be evaluated to yield the resumption URL.
 
 ## XMLFiles.com example
 
