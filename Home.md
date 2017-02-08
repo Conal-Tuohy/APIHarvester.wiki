@@ -39,7 +39,8 @@ To harvest the "Sheet Music" set from the Library of Congress, in oai_dc format:
 
 java -jar apiharvester.jar directory=tmp/oai-pmh xmlns:oai="http://www.openarchives.org/OAI/2.0/" url="https://memory.loc.gov/cgi-bin/oai2_0?verb=ListRecords&metadataPrefix=oai_dc&set=musdibib" records-xpath="/oai:OAI-PMH/oai:ListRecords/oai:record/oai:metadata/*" id-xpath="../../oai:record/oai:header/oai:identifier" resume-when-xpath="/oai:OAI-PMH/oai:ListRecords/oai:resumptionToken/text()" resumption-xpath="concat('oai2_0?verb=ListRecords&resumptionToken=', /oai:OAI-PMH/oai:ListRecords/oai:resumptionToken)" indent=yes
 
-### Note the use of `resume-when-xpath` to determine whether the harvest needs to be resumed. If the `oai:resumptionToken` is empty then the harvest will stop. If the token is not empty, then the `resumption-xpath` expression will be evaluated to yield the resumption URL.
+### Note
+In this example the `resume-when-xpath` is used to decide whether the harvest needs to be resumed. If the `oai:resumptionToken` is empty then the harvest will stop. If the token is not empty, then the `resumption-xpath` expression will be evaluated to yield the resumption URL.
 
 ## XMLFiles.com example
 
