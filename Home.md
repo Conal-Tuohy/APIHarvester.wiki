@@ -16,6 +16,8 @@ If the harvest does need to resume, then the URL to use is produced by taking th
 
 DigitalNZ is rate-limited to 10000 requests per day, or 1 request per 8.64s. In the example, a delay of 9 seconds between requests is inserted, ensuring that the harvester can continue harvesting for longer than 24 hours, without breaching the rate limit.
 
+The `discard-xpath` parameter is here used to remove white space, and any elements which do not contain text other than white space. In the case of DigitalNZ, this means that elements like `<credit-creator nil="true"/>` will be discarded from within each `<result>` record.
+
 ## Trove API
 (NB the Trove API requires the use of a developer API key, here shown as `XXXXXXX`)
 
