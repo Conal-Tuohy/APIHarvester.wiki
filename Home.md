@@ -12,11 +12,11 @@ java -jar dist/apiharvester.jar directory=library retries=0 url="http://api.digi
 
 In this example `resume-when-xpath` is used to calculate whether we've harvested enough pages to include all the records. If the number of search results is greater than the number of pages we've harvested, multiplied by the number of results per page, then we need to resume, otherwise we are finished. 
 
-If the harvest does need to resume, then the URL to use is produced by taking the current request URL, stripping off the `page` parameter, and adding a new one whose value is equal to the number of the current page + 1.
+If the harvest does need to resume, then the `resumption-xpath` parameter says that the URL of the next page of data can be createed by taking the current request URL, stripping off the `page` parameter, and adding a new `page` parameter whose value is equal to the current page number + 1.
 
 DigitalNZ is rate-limited to 10000 requests per day, or 1 request per 8.64s. In the example, a delay of 9 seconds between requests is inserted, ensuring that the harvester can continue harvesting for longer than 24 hours, without breaching the rate limit.
 
-The `discard-xpath` parameter is here used to remove white space, and any elements which do not contain text other than white space. In the case of DigitalNZ, this means that elements like `<credit-creator nil="true"/>` will be discarded from within each `<result>` record.
+The `discard-xpath` parameter is here used to remove white space, and any elements which don't contain any text (apart from white space). In the case of DigitalNZ, this means that elements like `<credit-creator nil="true"/>` will be discarded from within each `<result>` record.
 
 ## Trove API
 (NB the Trove API requires the use of a developer API key, here shown as `XXXXXXX`)
@@ -31,7 +31,9 @@ To harvest individual `url` records from an XML Sitemap.
 
 java -jar apiharvester.jar directory="/tmp/apo" url="http://apo.org.au/sitemap.xml" records-xpath="/s:urlset/s:url" id-xpath="s:loc" resumption-xpath="/s:sitemapindex/s:sitemap/s:loc/text()" xmlns:s="http://www.sitemaps.org/schemas/sitemap/0.9" 
 
-NB the original URL http://apo.org.au/sitemap.xml does not contain any elements matching the `records-xpath` expression (`/s:urlset/s:url`) so no records are harvested from it. However, it does contain 2 nodes matching the `resumption-xpath` expression (`/s:sitemapindex/s:sitemap/s:loc/text()`) so it causes two more URLs to be harvested, from which 47941 records _are_ found to match the `records-xpath` expression, and are therefore saved into separate XML files.
+### Notes
+
+The original URL http://apo.org.au/sitemap.xml does not contain any elements matching the `records-xpath` expression (`/s:urlset/s:url`) so no records are harvested from it. However, it does contain 2 nodes matching the `resumption-xpath` expression (`/s:sitemapindex/s:sitemap/s:loc/text()`) so it causes two more URLs to be harvested, from which 47941 records _are_ found to match the `records-xpath` expression, and are therefore saved into separate XML files.
 
 ## Library of Congress OAI-PMH provider
 
