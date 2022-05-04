@@ -21,9 +21,9 @@ The `discard-xpath` parameter is here used to remove white space, and any elemen
 ## Trove API
 (NB the Trove API requires the use of a developer API key, here shown as `XXXXXXX`)
 
-To harvest metadata about maps related to "Oceania":
+To harvest the full text of articles from the newspaper whose `id` is `1055` (which identifies the "Brisbane Telegraph"; see [list of newspaper titles](https://troveconsole.herokuapp.com/?url=https%3A%2F%2Fapi.trove.nla.gov.au%2Fv2%2Fnewspaper%2Ftitles#include-extra-information-in-each-record)).
 
-java -jar apiharvester.jar directory="/home/ctuohy/Downloads/oceania-maps" retries=5 url="http://api.trove.nla.gov.au/result?q=oceania&zone=map&reclevel=full" records-xpath="/response/zone/records/*" id-xpath="@url" resumption-xpath="/response/zone/records/@next" url-suffix="&key=XXXXXXX"
+java -jar apiharvester.jar directory="1055" url="https://api.trove.nla.gov.au/v2/result?q=%20&zone=newspaper&include=articletext&n=100&reclevel=full&bulkHarvest=true&l-title=1055" records-xpath="/response/zone/records/article" id-xpath="@id" resumption-xpath="substring-after(/response/zone/records/@next, '/')" url-suffix="&key=XXXXXXX"
 
 ## XML Sitemap from APO.org
 
